@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemerintah Provinsi Jawa Tengah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100%;
+        }
+        .background {
+            background-image: url('https://c4.wallpaperflare.com/wallpaper/644/828/996/the-sun-rays-light-island-wallpaper-preview.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .content {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        nav {
+            background-color: #333;
+            padding: 1rem;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        main {
+            padding: 2rem;
+        }
+        #map {
+            height: 400px;
+            margin-top: 1rem;
+        }
+        .hidden {
+            display: none;
+        }
+        .profile-section {
+            background-color: #f0f0f0;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+        }
+        .profile-section h3 {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#profil">Profil</a></li>
+        </ul>
+    </nav>
+
+    <div class="background">
+        <div class="content">
+            <h1>Selamat Datang di Situs Resmi Pemerintah Provinsi Jawa Tengah</h1>
+            <p>.</p>
+        </div>
+    </div>
+
+    <main>
+        <section id="profil">
+            <h2>Profil Jawa Tengah</h2>
+            <div class="profile-section">
+                <h3>Luas Jawa Tengah</h3>
+                <p>32.800,69 km²</p>
+            </div>
+            <div class="profile-section">
+                <h3 onclick="toggleInfo('adminInfo')">Administrasi Provinsi Jawa Tengah</h3>
+                <div id="adminInfo" class="hidden">
+                    <p>Jumlah Kabupaten: 29</p>
+                    <p>Jumlah Kecamatan: 573</p>
+                    <p>Jumlah Kelurahan: 753</p>
+                    <p>Jumlah Desa: 7.809</p>
+                </div>
+            </div>
+            <div class="profile-section">
+                <h3 onclick="toggleInfo('statInfo')">Statistik Provinsi Jawa Tengah</h3>
+                <div id="statInfo" class="hidden">
+                    <p>Jumlah Total Penduduk: 36.516.035 jiwa</p>
+                    <p>Jumlah Penduduk Pria: 18.201.506 jiwa</p>
+                    <p>Jumlah Penduduk Wanita: 18.314.529 jiwa</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="map"></div>
+    </main>
+
+    <script>
+        function toggleInfo(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('hidden');
+        }
+
+        const map = L.map('map').setView([-7.150975, 110.140259], 8);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Batas Jawa Tengah (simplified for demonstration)
+        const jawaTengahBorder = [
+            [-6.5, 108.6],
+            [-6.7, 111.5],
+            [-8.2, 111.5],
+            [-8.1, 108.7],
+            [-6.5, 108.6]
+        ];
+
+        L.polygon(jawaTengahBorder, {color: 'red'}).addTo(map);
+
+        // Marker for Semarang (capital city)
+        L.marker([-6.9932, 110.4203]).addTo(map)
+            .bindPopup('Semarang - Ibukota Jawa Tengah')
+            .openPopup();
+    </script>
+</body>
+</html>
