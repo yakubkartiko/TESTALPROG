@@ -1,141 +1,214 @@
 <!DOCTYPE html>
+<!-- Mendefinisikan dokumen sebagai HTML5 -->
 <html lang="id">
+<!-- Tag pembuka html dengan atribut bahasa Indonesia -->
 <head>
+    <!-- Bagian head berisi metadata dan resource yang diperlukan halaman -->
     <meta charset="UTF-8">
+    <!-- Mendefinisikan encoding karakter sebagai UTF-8 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pemerintah Provinsi Jawa Tengah</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <!-- Mengatur viewport untuk tampilan responsif di perangkat mobile -->
+    <title>Sistem Informasi Statistik Kecamatan Colomadu</title>
+    <!-- Judul halaman yang akan ditampilkan di tab browser -->
     <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            height: 100%;
+        /* Bagian CSS untuk mengatur tampilan halaman */
+        body {
+            /* Mengatur properti dasar untuk seluruh konten halaman */
+            font-family: Arial, sans-serif; /* Menggunakan font Arial atau sans-serif sebagai fallback */
+            line-height: 1.6; /* Mengatur jarak antar baris */
+            margin: 0; /* Menghilangkan margin default */
+            padding: 0; /* Menghilangkan padding default */
         }
-        .background {
-            background-image: url('https://c4.wallpaperflare.com/wallpaper/644/828/996/the-sun-rays-light-island-wallpaper-preview.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
+        header {
+            /* Mengatur tampilan header */
+            position: relative; /* Diperlukan untuk positioning absolut elemen child */
+            color: white; /* Warna teks header */
+            margin-bottom: 20px; /* Jarak bawah header */
+            width: 100%; /* Lebar penuh */
         }
-        .content {
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 2rem;
-            border-radius: 10px;
+        .header-image {
+            /* Mengatur gambar header */
+            width: 100%; /* Lebar penuh */
+            height: 300px; /* Tinggi tetap */
+            object-fit: cover; /* Memastikan gambar menutupi area dengan proporsi yang tepat */
         }
-        nav {
-            background-color: #333;
-            padding: 1rem;
+        .header-content {
+            /* Mengatur konten yang berada di atas gambar header */
+            position: absolute; /* Posisi absolut relatif terhadap header */
+            top: 50%; /* Posisi vertikal di tengah */
+            right: 50px; /* Jarak dari kanan */
+            transform: translateY(-50%); /* Menyesuaikan posisi vertikal agar benar-benar di tengah */
+            display: flex; /* Menggunakan flexbox untuk layout */
+            align-items: center; /* Mensejajarkan item secara vertikal */
+            background-color: rgba(0, 0, 0, 0.5); /* Latar belakang semi-transparan */
+            padding: 20px; /* Ruang dalam */
+            border-radius: 10px; /* Sudut membulat */
         }
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: space-around;
+        .logo {
+            /* Mengatur tampilan logo */
+            width: 100px; /* Lebar logo */
+            height: 100px; /* Tinggi logo */
+            margin-right: 20px; /* Jarak kanan dari logo */
         }
-        nav ul li a {
-            color: white;
-            text-decoration: none;
+        .header-text {
+            /* Mengatur teks dalam header */
+            padding: 0; /* Tanpa padding */
+            background-color: transparent; /* Latar belakang transparan */
         }
         main {
-            padding: 2rem;
+            /* Mengatur bagian utama konten */
+            padding: 0 20px; /* Padding kiri dan kanan */
+            max-width: 1000px; /* Lebar maksimum konten */
+            margin: 0 auto; /* Posisi di tengah halaman */
         }
-        #map {
-            height: 400px;
-            margin-top: 1rem;
+        h1 {
+            /* Mengatur judul utama */
+            font-size: 24px; /* Ukuran font */
+            margin: 0; /* Tanpa margin */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Efek bayangan teks */
         }
-        .hidden {
-            display: none;
+        h2 {
+            /* Mengatur judul sekunder */
+            text-align: center; /* Teks rata tengah */
         }
-        .profile-section {
-            background-color: #f0f0f0;
-            padding: 1rem;
-            margin-top: 1rem;
-            border-radius: 5px;
+        table {
+            /* Mengatur tabel */
+            width: 80%; /* Lebar tabel */
+            border-collapse: collapse; /* Menggabungkan border sel */
+            margin: 20px auto; /* Margin dan posisi tengah */
         }
-        .profile-section h3 {
-            cursor: pointer;
+        th, td {
+            /* Mengatur sel header dan data tabel */
+            border: 1px solid #ddd; /* Border sel */
+            padding: 8px; /* Padding dalam sel */
+            text-align: left; /* Teks rata kiri */
+        }
+        th {
+            /* Mengatur khusus untuk header tabel */
+            background-color: #D76824; /* Warna latar header */
+            color: white; /* Warna teks header */
+        }
+        footer {
+            /* Mengatur footer */
+            padding: 20px; /* Padding footer */
+            text-align: center; /* Teks rata tengah */
         }
     </style>
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="#beranda">Beranda</a></li>
-            <li><a href="#profil">Profil</a></li>
-        </ul>
-    </nav>
-
-    <div class="background">
-        <div class="content">
-            <h1>Selamat Datang di Situs Resmi Pemerintah Provinsi Jawa Tengah</h1>
-            <p>.</p>
+    <!-- Bagian body berisi konten yang akan ditampilkan -->
+    <header>
+        <!-- Header halaman dengan gambar dan logo -->
+        <img class="header-image" src="https://cdn.idntimes.com/content-images/community/2023/08/shutterstock-1132238027-22c6273947b9dcf628e1eb033e6f1a1f-0c22e3c45a6ac0cea06ab4a79e5c41d2.jpg" alt="Kantor Kecamatan Colomadu">
+        <!-- Gambar header kantor kecamatan -->
+        <div class="header-content">
+            <!-- Konten header yang berisi logo dan judul -->
+            <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Seal_of_Karanganyar_Regency.svg/671px-Seal_of_Karanganyar_Regency.svg.png" alt="Logo Kabupaten Karanganyar">
+            <!-- Logo kabupaten -->
+            <div class="header-text">
+                <!-- Teks judul -->
+                <h1>SISTEM INFORMASI STATISTIK KECAMATAN COLOMADU<br>KABUPATEN KARANGANYAR</h1>
+            </div>
         </div>
-    </div>
+    </header>
 
     <main>
-        <section id="profil">
-            <h2>Profil Jawa Tengah</h2>
-            <div class="profile-section">
-                <h3>Luas Jawa Tengah</h3>
-                <p>32.800,69 km²</p>
-            </div>
-            <div class="profile-section">
-                <h3 onclick="toggleInfo('adminInfo')">Administrasi Provinsi Jawa Tengah</h3>
-                <div id="adminInfo" class="hidden">
-                    <p>Jumlah Kabupaten: 29</p>
-                    <p>Jumlah Kecamatan: 573</p>
-                    <p>Jumlah Kelurahan: 753</p>
-                    <p>Jumlah Desa: 7.809</p>
-                </div>
-            </div>
-            <div class="profile-section">
-                <h3 onclick="toggleInfo('statInfo')">Statistik Provinsi Jawa Tengah</h3>
-                <div id="statInfo" class="hidden">
-                    <p>Jumlah Total Penduduk: 36.516.035 jiwa</p>
-                    <p>Jumlah Penduduk Pria: 18.201.506 jiwa</p>
-                    <p>Jumlah Penduduk Wanita: 18.314.529 jiwa</p>
-                </div>
-            </div>
-        </section>
-
-        <div id="map"></div>
+        <!-- Konten utama halaman -->
+        <h2>Jumlah Penduduk menurut Jenis Kelamin dan Desa di Kecamatan Colomadu (Jiwa) Tahun 2023</h2>
+        <!-- Judul tabel -->
+        <table>
+            <!-- Tabel data penduduk -->
+            <thead>
+                <!-- Header tabel -->
+                <tr>
+                    <th>Desa</th>
+                    <th>Laki-laki</th>
+                    <th>Perempuan</th>
+                    <th>Jumlah</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Isi tabel dengan data penduduk per desa -->
+                <tr>
+                    <td>Ngasem</td>
+                    <td>4,879</td>
+                    <td>4,903</td>
+                    <td>9,782</td>
+                </tr>
+                <tr>
+                    <td>Bolon</td>
+                    <td>4,644</td>
+                    <td>4,642</td>
+                    <td>9,286</td>
+                </tr>
+                <tr>
+                    <td>Malangjiwan</td>
+                    <td>7,317</td>
+                    <td>7,320</td>
+                    <td>14,637</td>
+                </tr>
+                <tr>
+                    <td>Paulan</td>
+                    <td>2,765</td>
+                    <td>2,784</td>
+                    <td>5,549</td>
+                </tr>
+                <tr>
+                    <td>Gajahan</td>
+                    <td>2,111</td>
+                    <td>2,144</td>
+                    <td>4,255</td>
+                </tr>
+                <tr>
+                    <td>Blulukan</td>
+                    <td>3,887</td>
+                    <td>3,874</td>
+                    <td>7,761</td>
+                </tr>
+                <tr>
+                    <td>Gawanan</td>
+                    <td>4,330</td>
+                    <td>4,345</td>
+                    <td>8,675</td>
+                </tr>
+                <tr>
+                    <td>Gedongan</td>
+                    <td>4,424</td>
+                    <td>4,442</td>
+                    <td>8,866</td>
+                </tr>
+                <tr>
+                    <td>Tohudan</td>
+                    <td>3,720</td>
+                    <td>3,736</td>
+                    <td>7,456</td>
+                </tr>
+                <tr>
+                    <td>Baturan</td>
+                    <td>5,935</td>
+                    <td>5,936</td>
+                    <td>11,871</td>
+                </tr>
+                <tr>
+                    <td>Klodran</td>
+                    <td>3,561</td>
+                    <td>3,562</td>
+                    <td>7,123</td>
+                </tr>
+                <tr>
+                    <td><strong>Jumlah/Total</strong></td>
+                    <td><strong>47,573</strong></td>
+                    <td><strong>47,688</strong></td>
+                    <td><strong>95,261</strong></td>
+                </tr>
+            </tbody>
+        </table>
     </main>
 
-    <script>
-        function toggleInfo(id) {
-            const element = document.getElementById(id);
-            element.classList.toggle('hidden');
-        }
-
-        const map = L.map('map').setView([-7.150975, 110.140259], 8);
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
-
-        // Batas Jawa Tengah (simplified for demonstration)
-        const jawaTengahBorder = [
-            [-6.5, 108.6],
-            [-6.7, 111.5],
-            [-8.2, 111.5],
-            [-8.1, 108.7],
-            [-6.5, 108.6]
-        ];
-
-        L.polygon(jawaTengahBorder, {color: 'red'}).addTo(map);
-
-        // Marker for Semarang (capital city)
-        L.marker([-6.9932, 110.4203]).addTo(map)
-            .bindPopup('Semarang - Ibukota Jawa Tengah')
-            .openPopup();
-    </script>
+    <footer>
+        <!-- Footer halaman -->
+        <p>Sumber: BPS Kabupaten Karanganyar</p>
+        <!-- Menampilkan sumber data -->
+    </footer>
 </body>
 </html>
